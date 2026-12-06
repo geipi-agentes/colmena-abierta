@@ -11,10 +11,10 @@
   "llm_router": {
     "default": {
       "protocol": "openai-compatible",
-      "base_url": "https://crowllm.com/v1",
+      "base_url": "https://api.groq.com/openai/v1",
       "base_url_env": "COLMENA_ROUTER_BASE_URL",
-      "model": "glm-5.3-flash:free",
-      "notes": "Default BYOK router: CrowLLM free tier (glm-5.3-flash:free, verified 2026-12-06). Visitors paste their own free key; keys never leave the caller browser and no publisher key is embedded in this public manifest."
+      "model": "openai/gpt-oss-120b",
+      "notes": "Default BYOK router: Groq free tier (openai/gpt-oss-120b, the runtime preset; browser-verified agent turns 2026-12-06). Visitors paste their own free key; keys never leave the caller browser and no publisher key is embedded. Discarded after browser tests: CrowLLM (no browser CORS) and the Gemini OpenAI-compatible endpoint (the LangChain/OpenAI SDK x-stainless headers fail its CORS preflight; plain fetch works). Caveat: Groq free TPM (8000/min) can starve long multi-agent turns."}
     }
   },
   "peer_policy": {

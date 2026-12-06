@@ -16,7 +16,7 @@
     ]
   },
   "llm_config": {
-    "model_name": "glm-5.3-flash:free"
+    "model_name": "openai/gpt-oss-120b"
   },
   "tools": [
     {

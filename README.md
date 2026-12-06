@@ -38,7 +38,7 @@ model memory), no invented statistics, no client personal data, private context 
 - [x] nsDeploy browser runtime integrated as a static bundle (`dist/`)
 - [x] Published on Cloudflare Workers: <https://colmena-abierta.nekodex1980.workers.dev/> (browser runtime verified: UI boots, 4 site actions connected)
 - [x] Second origin for the cross-site interoperability check: <https://colmena-par.nekodex1980.workers.dev/> (same `colmena` network, cross-linked via `links.json`)
-- [x] Default BYOK router switched to the CrowLLM free tier (`glm-5.3-flash:free` via `https://crowllm.com/v1`, chat verified 200 twice on 2026-12-06 after a rate-limit window; the visitor pastes their own free key in the browser — no publisher key is embedded). Fallback presets (Google AI Studio / Groq free tiers) remain one click away in the UI
+- [x] Default BYOK router: Groq free tier (`openai/gpt-oss-120b` via `https://api.groq.com/openai/v1`, the runtime preset; browser-verified agent turns on 2026-12-06 — front agent delegated to internal agents and site actions executed, trace in the Developer panel; the visitor pastes their own free key — no publisher key is embedded). Discarded after browser tests: CrowLLM (no browser CORS) and the Gemini OpenAI-compatible endpoint (plain fetch returns 200, but the LangChain/OpenAI SDK `x-stainless-*` headers fail its CORS preflight). Caveat: Groq free TPM (8,000/min) can starve long multi-agent turns. The 4 site actions resolve automatically to this origin via `links.json` (no manual URL prompt)
 
 ## License
 

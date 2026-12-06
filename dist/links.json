@@ -3,7 +3,11 @@
   "networks": {
     "colmena": {
       "colmena-par": "https://colmena-par.nekodex1980.workers.dev/colmena",
-      "colmena-abierta": "https://colmena-abierta.nekodex1980.workers.dev/colmena"
+      "colmena-abierta": "https://colmena-abierta.nekodex1980.workers.dev/colmena",
+      "servicios_catalogo": "https://colmena-abierta.nekodex1980.workers.dev/colmena",
+      "guia_notas": "https://colmena-abierta.nekodex1980.workers.dev/colmena",
+      "hive_health": "https://colmena-abierta.nekodex1980.workers.dev/colmena",
+      "free_providers": "https://colmena-abierta.nekodex1980.workers.dev/colmena"
     }
   }
 }
