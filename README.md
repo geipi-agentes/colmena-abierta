@@ -34,10 +34,15 @@ model memory), no invented statistics, no client personal data, private context 
 
 - [x] Spec digested (`MVP Profile 0.3`, 518 lines)
 - [x] Skeleton artifacts drafted (this repo)
-- [ ] Validate `.network.json` against the Neuro SAN HOCON schema
-- [ ] Integrate the nsDeploy browser runtime (or adapt it)
-- [ ] Publish on Cloudflare Workers (free tier) — pending human approval for account creation
+- [x] Network validated by the nsDeploy build (`colmena.hocon` -> `dist/`, rejects non-conforming HOCon)
+- [x] nsDeploy browser runtime integrated as a static bundle (`dist/`)
+- [ ] Publish on Cloudflare Workers (free tier) - pending human approval
 - [ ] Second origin (peer network) for the cross-site interoperability check
+
+## License
+
+Apache License 2.0 - see `LICENSE`. Third-party components (nsDeploy runtime, the Agentic Web
+spec) are credited in `THIRD-PARTY-NOTICES.md`.
 
 ## License
 

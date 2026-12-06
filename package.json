@@ -9,8 +9,8 @@
     "preview": "wrangler dev"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Juan Pablo Guarin Gutierrez",
+  "license": "Apache-2.0",
   "type": "commonjs",
   "devDependencies": {
     "wrangler": "^4.171.0"
