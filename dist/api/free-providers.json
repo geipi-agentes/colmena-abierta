@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-06",
+  "source": "Free infrastructure verified by the hive in its public sweep of 2026-12-05 (official sources checked; nothing installed, nothing paid).",
+  "providers": [
+    {
+      "name": "Cloudflare Workers",
+      "offer": "100k requests/day free; R2 10GB-month and free egress",
+      "verified": "2026-12-05",
+      "source": "cloudflare.com official pricing"
+    },
+    {
+      "name": "Oracle Cloud Always Free",
+      "offer": "permanently free monthly-capacity VM in home region",
+      "verified": "2026-12-05",
+      "source": "oracle.com official Always Free page"
+    },
+    {
+      "name": "Tavily",
+      "offer": "1000 credits/month, no credit card",
+      "verified": "2026-11-29",
+      "source": "tavily.com official free tier"
+    },
+    {
+      "name": "Perplexity Orchestrator",
+      "offer": "DeepSeek V4.1 Flash and GLM 5.3 Flash at $0/1M until 2026-12-15; 1M TPM / 5M TPH",
+      "verified": "2026-12-05",
+      "source": "perplexity.ai official announcement"
+    }
+  ],
+  "pattern": "This site itself is a static bundle served from a free-tier host: browser runtime, publisher-funded free default router, BYOK optional."
+}

@@ -1,0 +1,110 @@
+{
+  "brand": "Colmena",
+  "networks": [
+    {
+      "name": "colmena",
+      "front_man": "colmena_front",
+      "hocon": "./colmena.network.json",
+      "description": "Entry point of Colmena Abierta. Understands the visitor request (Spanish or English), answers simple questions directly, and delegates reservations, Medellin guide questions, hive health or free-LLM discovery to the right internal agent.",
+      "tags": [
+        "deployed",
+        "nsdeploy"
+      ],
+      "sample_queries": [
+        "Que tours ofrecen y cuanto cuestan?",
+        "What should I visit in Medellin for three days?",
+        "How is this agent network built?",
+        "Which free LLM providers power this site?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "Public agent sites are reachable like web pages; credentials and capabilities do not transfer."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "colmena",
+    "front_man": "colmena_front",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0ea5e9"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "colmena",
+        "front_man": "colmena_front",
+        "aliases": [
+          "colmena",
+          "colmena_front"
+        ],
+        "url": "colmena"
+      }
+    ],
+    "imports": [
+      {
+        "network": "colmena",
+        "reference": "free_providers",
+        "callers": [
+          "cazador_free"
+        ],
+        "status": "pending"
+      },
+      {
+        "network": "colmena",
+        "reference": "guia_notas",
+        "callers": [
+          "guia_faq"
+        ],
+        "status": "pending"
+      },
+      {
+        "network": "colmena",
+        "reference": "hive_health",
+        "callers": [
+          "colmena_salud"
+        ],
+        "status": "pending"
+      },
+      {
+        "network": "colmena",
+        "reference": "servicios_catalogo",
+        "callers": [
+          "reservas_jp"
+        ],
+        "status": "pending"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "bridge": "./action-bridge.html",
+    "pages": [],
+    "hostPage": false,
+    "modules": [],
+    "callerOrigins": [],
+    "catalog": "./discovered-actions.json"
+  }
+}

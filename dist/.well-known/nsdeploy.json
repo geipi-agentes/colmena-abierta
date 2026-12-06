@@ -1,0 +1,51 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "colmena",
+      "front_man": "colmena_front",
+      "aliases": [
+        "colmena",
+        "colmena_front"
+      ],
+      "url": "colmena"
+    }
+  ],
+  "imports": [
+    {
+      "network": "colmena",
+      "reference": "free_providers",
+      "callers": [
+        "cazador_free"
+      ],
+      "status": "pending"
+    },
+    {
+      "network": "colmena",
+      "reference": "guia_notas",
+      "callers": [
+        "guia_faq"
+      ],
+      "status": "pending"
+    },
+    {
+      "network": "colmena",
+      "reference": "hive_health",
+      "callers": [
+        "colmena_salud"
+      ],
+      "status": "pending"
+    },
+    {
+      "network": "colmena",
+      "reference": "servicios_catalogo",
+      "callers": [
+        "reservas_jp"
+      ],
+      "status": "pending"
+    }
+  ],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

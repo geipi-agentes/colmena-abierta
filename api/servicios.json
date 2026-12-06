@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-06",
+  "source": "Static snapshot of the JP Medellin public services. Prices and live availability live on the booking page: https://tinyurl.com/jp-medellin",
+  "booking_link": "https://tinyurl.com/jp-medellin",
+  "contact": "JP Medellin - private tours, with a friend who lives here",
+  "services": [
+    {
+      "name": "City Tour Medellin",
+      "type": "city tour",
+      "languages": ["es", "en"],
+      "notes": "Full city tour with a local guide. See booking page for current itinerary, duration and price."
+    },
+    {
+      "name": "Comuna 13 Graffiti Tour",
+      "type": "neighborhood tour",
+      "languages": ["es", "en"],
+      "notes": "Guided walk through Comuna 13 with its escaleras electricas and street art history."
+    },
+    {
+      "name": "Piedra del Penol and Guatape",
+      "type": "day trip",
+      "languages": ["es", "en"],
+      "notes": "Day trip to El Penol rock and Guatape town outside Medellin."
+    },
+    {
+      "name": "Airport transfer and custom tours",
+      "type": "transport / custom",
+      "languages": ["es", "en"],
+      "notes": "Private transport and custom itineraries on request through the booking page."
+    }
+  ]
+}

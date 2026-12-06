@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "source": "https://colmena-abierta.geipi-agentes.workers.dev",
+  "spec": "openapi.json",
+  "siteOrigin": null,
+  "visited": [
+    "https://colmena-abierta.geipi-agentes.workers.dev"
+  ],
+  "actions": [
+    {
+      "name": "get_api_servicios_json_d06c9110",
+      "description": "Published JP Medellin services catalog (no prices; booking link included) (GET https://colmena-abierta.geipi-agentes.workers.dev/api/servicios.json)",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "request": {
+        "kind": "http",
+        "url": "https://colmena-abierta.geipi-agentes.workers.dev/api/servicios.json",
+        "method": "GET",
+        "bindings": [],
+        "jsonFields": [],
+        "body": false
+      },
+      "evidence": {
+        "source": "openapi.json",
+        "kind": "openapi"
+      },
+      "enabled": true,
+      "cors": {
+        "checks": [
+          {
+            "url": "https://colmena-abierta.geipi-agentes.workers.dev/api/servicios.json",
+            "status": "unverified",
+            "reason": "No --site-url provided."
+          }
+        ],
+        "note": "OPTIONS only; actual browser execution and response CORS remain unverified. No business operation was run."
+      }
+    },
+    {
+      "name": "get_api_guia_notas_json_6b3f66bf",
+      "description": "Medellin guide notes (practical, verifiable basics) (GET https://colmena-abierta.geipi-agentes.workers.dev/api/guia-notas.json)",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "request": {
+        "kind": "http",
+        "url": "https://colmena-abierta.geipi-agentes.workers.dev/api/guia-notas.json",
+        "method": "GET",
+        "bindings": [],
+        "jsonFields": [],
+        "body": false
+      },
+      "evidence": {
+        "source": "openapi.json",
+        "kind": "openapi"
+      },
+      "enabled": true,
+      "cors": {
+        "checks": [
+          {
+            "url": "https://colmena-abierta.geipi-agentes.workers.dev/api/guia-notas.json",
+            "status": "unverified",
+            "reason": "No --site-url provided."
+          }
+        ],
+        "note": "OPTIONS only; actual browser execution and response CORS remain unverified. No business operation was run."
+      }
+    },
+    {
+      "name": "get_api_health_json_fc5b1a5f",
+      "description": "Health snapshot of this agent network (GET https://colmena-abierta.geipi-agentes.workers.dev/api/health.json)",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "request": {
+        "kind": "http",
+        "url": "https://colmena-abierta.geipi-agentes.workers.dev/api/health.json",
+        "method": "GET",
+        "bindings": [],
+        "jsonFields": [],
+        "body": false
+      },
+      "evidence": {
+        "source": "openapi.json",
+        "kind": "openapi"
+      },
+      "enabled": true,
+      "cors": {
+        "checks": [
+          {
+            "url": "https://colmena-abierta.geipi-agentes.workers.dev/api/health.json",
+            "status": "unverified",
+            "reason": "No --site-url provided."
+          }
+        ],
+        "note": "OPTIONS only; actual browser execution and response CORS remain unverified. No business operation was run."
+      }
+    },
+    {
+      "name": "get_api_free_providers_json_e04af733",
+      "description": "Verified free infrastructure providers snapshot (GET https://colmena-abierta.geipi-agentes.workers.dev/api/free-providers.json)",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "request": {
+        "kind": "http",
+        "url": "https://colmena-abierta.geipi-agentes.workers.dev/api/free-providers.json",
+        "method": "GET",
+        "bindings": [],
+        "jsonFields": [],
+        "body": false
+      },
+      "evidence": {
+        "source": "openapi.json",
+        "kind": "openapi"
+      },
+      "enabled": true,
+      "cors": {
+        "checks": [
+          {
+            "url": "https://colmena-abierta.geipi-agentes.workers.dev/api/free-providers.json",
+            "status": "unverified",
+            "reason": "No --site-url provided."
+          }
+        ],
+        "note": "OPTIONS only; actual browser execution and response CORS remain unverified. No business operation was run."
+      }
+    }
+  ],
+  "issues": [
+    {
+      "source": "https://colmena-abierta.geipi-agentes.workers.dev",
+      "reason": "Page JavaScript was not executed. JS-only actions require a documented API or site-owned adapter."
+    }
+  ]
+}

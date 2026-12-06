@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-06",
+  "source": "Static health snapshot. The live hive publishes fresh JSON snapshots; this one ships with the bundle.",
+  "network": "colmena",
+  "spec_profile": "worldwide-agentic-web-mvp-0.3",
+  "agents": ["colmena_front", "reservas_jp", "guia_faq", "colmena_salud", "cazador_free"],
+  "public_artifacts": [
+    "agent-manifest.json",
+    "colmena.network.json",
+    "links.json",
+    "api/servicios.json",
+    "api/guia-notas.json",
+    "api/health.json",
+    "api/free-providers.json"
+  ],
+  "runtime": "nsdeploy static bundle (browser runtime, no server-side agent runtime)",
+  "inference": "publisher-funded free router by default; BYOK supported and never leaves the caller browser",
+  "status": "ok"
+}

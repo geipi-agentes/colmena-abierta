@@ -1,0 +1,44 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Colmena Abierta grounded data API",
+    "version": "1.0.0",
+    "description": "Same-origin static JSON snapshots used as grounded capabilities (site actions) by the colmena agent network. Read-only GETs against static files on the publishing origin."
+  },
+  "servers": [
+    {
+      "url": "https://colmena-abierta.geipi-agentes.workers.dev",
+      "description": "Published static bundle origin"
+    }
+  ],
+  "paths": {
+    "/api/servicios.json": {
+      "get": {
+        "operationId": "servicios_catalogo",
+        "summary": "Published JP Medellin services catalog (no prices; booking link included)",
+        "responses": {"200": {"description": "Services catalog JSON"}}
+      }
+    },
+    "/api/guia-notas.json": {
+      "get": {
+        "operationId": "guia_notas",
+        "summary": "Medellin guide notes (practical, verifiable basics)",
+        "responses": {"200": {"description": "Guide notes JSON"}}
+      }
+    },
+    "/api/health.json": {
+      "get": {
+        "operationId": "hive_health",
+        "summary": "Health snapshot of this agent network",
+        "responses": {"200": {"description": "Health snapshot JSON"}}
+      }
+    },
+    "/api/free-providers.json": {
+      "get": {
+        "operationId": "free_providers",
+        "summary": "Verified free infrastructure providers snapshot",
+        "responses": {"200": {"description": "Free providers JSON"}}
+      }
+    }
+  }
+}
