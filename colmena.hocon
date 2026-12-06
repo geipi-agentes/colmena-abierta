@@ -10,7 +10,7 @@
     ]
   },
   "llm_config": {
-    "model_name": "glm-5.3-flash"
+    "model_name": "glm-5.3-flash:free"
   },
   "tools": [
     {

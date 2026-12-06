@@ -11,9 +11,10 @@
   "llm_router": {
     "default": {
       "protocol": "openai-compatible",
+      "base_url": "https://crowllm.com/v1",
       "base_url_env": "COLMENA_ROUTER_BASE_URL",
-      "model": "glm-5.3-flash",
-      "notes": "Default router is publisher-funded free inference. BYOK profiles are supported by the runtime; visitor keys never leave the caller browser."
+      "model": "glm-5.3-flash:free",
+      "notes": "Default BYOK router: CrowLLM free tier (glm-5.3-flash:free, verified 2026-12-06). Visitors paste their own free key; keys never leave the caller browser and no publisher key is embedded in this public manifest."
     }
   },
   "peer_policy": {

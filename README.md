@@ -38,6 +38,7 @@ model memory), no invented statistics, no client personal data, private context 
 - [x] nsDeploy browser runtime integrated as a static bundle (`dist/`)
 - [x] Published on Cloudflare Workers: <https://colmena-abierta.nekodex1980.workers.dev/> (browser runtime verified: UI boots, 4 site actions connected)
 - [x] Second origin for the cross-site interoperability check: <https://colmena-par.nekodex1980.workers.dev/> (same `colmena` network, cross-linked via `links.json`)
+- [x] Default BYOK router switched to the CrowLLM free tier (`glm-5.3-flash:free` via `https://crowllm.com/v1`, chat verified 200 twice on 2026-12-06 after a rate-limit window; the visitor pastes their own free key in the browser — no publisher key is embedded). Fallback presets (Google AI Studio / Groq free tiers) remain one click away in the UI
 
 ## License
 
