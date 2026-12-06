@@ -1,6 +1,9 @@
 {
   "version": 1,
   "networks": {
-    "colmena": {}
+    "colmena": {
+      "colmena-par": "https://colmena-par.nekodex1980.workers.dev/colmena",
+      "colmena-abierta": "https://colmena-abierta.nekodex1980.workers.dev/colmena"
+    }
   }
 }

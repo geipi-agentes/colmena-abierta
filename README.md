@@ -15,7 +15,7 @@ CORS-enabled static hosting. A normal browser runs the network; no server-side a
 |---|---|
 | `agent-manifest.json` | Site metadata, default LLM router (publisher-funded free inference), peer policy, and the `colmena` network entry |
 | `colmena.network.json` | The resolved network definition: front agent + 4 internal agents with JSON Schema inputs |
-| `links.json` | Peer-network link map (empty by design: any peer load requires explicit user consent) |
+| `links.json` | Peer-network link map: publishes the second origin (`colmena-par`); any peer load still requires explicit user consent in the browser |
 
 ## The `colmena` network
 
@@ -36,14 +36,12 @@ model memory), no invented statistics, no client personal data, private context 
 - [x] Skeleton artifacts drafted (this repo)
 - [x] Network validated by the nsDeploy build (`colmena.hocon` -> `dist/`, rejects non-conforming HOCon)
 - [x] nsDeploy browser runtime integrated as a static bundle (`dist/`)
-- [ ] Publish on Cloudflare Workers (free tier) - pending human approval
-- [ ] Second origin (peer network) for the cross-site interoperability check
+- [x] Published on Cloudflare Workers: <https://colmena-abierta.nekodex1980.workers.dev/> (browser runtime verified: UI boots, 4 site actions connected)
+- [x] Second origin for the cross-site interoperability check: <https://colmena-par.nekodex1980.workers.dev/> (same `colmena` network, cross-linked via `links.json`)
 
 ## License
 
 Apache License 2.0 - see `LICENSE`. Third-party components (nsDeploy runtime, the Agentic Web
 spec) are credited in `THIRD-PARTY-NOTICES.md`.
 
-## License
-
-MIT. Agent instructions are public by design per the MVP profile.
+Agent instructions are public by design per the MVP profile.
