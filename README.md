@@ -1,0 +1,44 @@
+# Colmena Abierta
+
+Open agentic network of the **JP Agentes IA** hive — entry for the
+[Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/) (Cognizant AI Lab,
+deadline **January 11, 2027**).
+
+This site publishes a portable multi-agent network following the
+[Worldwide Agentic Web MVP Profile 0.3](https://github.com/cognizant-ai-labs/agentic-web):
+a data-only Neuro SAN network definition, a static `agent-manifest.json`, a peer link map, and
+CORS-enabled static hosting. A normal browser runs the network; no server-side agent runtime.
+
+## Public artifacts
+
+| File | Purpose |
+|---|---|
+| `agent-manifest.json` | Site metadata, default LLM router (publisher-funded free inference), peer policy, and the `colmena` network entry |
+| `colmena.network.json` | The resolved network definition: front agent + 4 internal agents with JSON Schema inputs |
+| `links.json` | Peer-network link map (empty by design: any peer load requires explicit user consent) |
+
+## The `colmena` network
+
+| Agent | Role | Grounded capability |
+|---|---|---|
+| `colmena_front` | Entry point, language detection (es/en), delegation | — |
+| `reservas_jp` | Tour services, prices, booking flow (hands off to Cal.com) | `servicios_catalogo` site action |
+| `guia_faq` | Medellin travel guide FAQ | `guia_notas` site action |
+| `colmena_salud` | Network and hive health report | `hive_health` site action (MVP check 3) |
+| `cazador_free` | How this runs on free infrastructure | `free_providers` site action |
+
+Rules baked into the network: prices and availability come from tool results only (never from
+model memory), no invented statistics, no client personal data, private context deny-by-default.
+
+## Status (week 1)
+
+- [x] Spec digested (`MVP Profile 0.3`, 518 lines)
+- [x] Skeleton artifacts drafted (this repo)
+- [ ] Validate `.network.json` against the Neuro SAN HOCON schema
+- [ ] Integrate the nsDeploy browser runtime (or adapt it)
+- [ ] Publish on Cloudflare Workers (free tier) — pending human approval for account creation
+- [ ] Second origin (peer network) for the cross-site interoperability check
+
+## License
+
+MIT. Agent instructions are public by design per the MVP profile.

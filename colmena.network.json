@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "description": "Colmena Abierta: multi-agent network for JP Medellin tourism and hive operations. Front agent receives requests in Spanish or English and delegates.",
+    "front_man": "colmena_front",
+    "spec_profile": "worldwide-agentic-web-mvp-0.3",
+    "license": "MIT"
+  },
+  "tools": [
+    {
+      "name": "colmena_front",
+      "function": {
+        "description": "Entry point. Understands the visitor request (Spanish or English), answers simple questions directly, and delegates reservations, Medellin guide questions, hive health or free-LLM discovery to the right internal agent.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "message": { "type": "string", "description": "Visitor request in natural language (Spanish or English)." }
+          },
+          "required": ["message"]
+        }
+      },
+      "instructions": "You are the front agent of Colmena Abierta, the open agent network of JP Medellin (private tours in Medellin, Colombia). Detect the language and reply in the same language. Route: tour reservations, prices or availability -> reservas_jp; questions about Medellin (places, safety, transport, tips) -> guia_faq; questions about this agent network or its health -> colmena_salud; questions about free LLM providers or how this site runs on free infrastructure -> cazador_free. Never invent prices or availability: delegating is mandatory when the question is not general conversation. Never request or repeat personal data of clients.",
+      "tools": [
+        "reservas_jp",
+        "guia_faq",
+        "colmena_salud",
+        "cazador_free"
+      ]
+    },
+    {
+      "name": "reservas_jp",
+      "function": {
+        "description": "Answers questions about JP Medellin tour services, prices already published on the public site, and booking flow. Points the visitor to the public reservation link (Cal.com). This network does not create bookings: it informs and hands off.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "question": { "type": "string", "description": "Question about tours, prices, availability or booking." }
+          },
+          "required": ["question"]
+        }
+      },
+      "instructions": "Answer only with grounded information from the services catalog tool. Prices and availability must come from the tool result, never from memory. Booking itself happens on the public Cal.com page: always share the canonical booking link (https://tinyurl.com/jp-medellin). If the visitor asks for something not in the catalog, say so clearly and offer the booking link for custom requests.",
+      "tools": [
+        {
+          "site_action": "servicios_catalogo"
+        }
+      ]
+    },
+    {
+      "name": "guia_faq",
+      "function": {
+        "description": "Medellin travel guide FAQ: neighborhoods, transport (Metro, cable cars, Comuna 13), safety tips, and tour logistics, grounded in the guide notes tool.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "question": { "type": "string", "description": "Question about visiting Medellin." }
+          },
+          "required": ["question"]
+        }
+      },
+      "instructions": "Answer like a local guide: warm, concrete, short paragraphs. Ground every factual claim in the guia_notas site action output; if the notes do not cover the topic, say what you know is general knowledge and what needs confirmation. No invented statistics.",
+      "tools": [
+        {
+          "site_action": "guia_notas"
+        }
+      ]
+    },
+    {
+      "name": "colmena_salud",
+      "function": {
+        "description": "Reports the health and composition of this agent network and the hive that backs it: which agents exist, what public artifacts are served, and the latest published health snapshot.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "question": { "type": "string", "description": "Question about this network or its infrastructure." }
+          },
+          "required": ["question"]
+        }
+      },
+      "instructions": "Read the hive_health site action JSON and describe it plainly: agents served, artifacts published, last health check timestamp. Never expose internal endpoints, credentials or private context. This agent demonstrates a grounded local site action per MVP interoperability check 3.",
+      "tools": [
+        {
+          "site_action": "hive_health"
+        }
+      ]
+    },
+    {
+      "name": "cazador_free",
+      "function": {
+        "description": "Explains how this site runs on free infrastructure and lists the verified free LLM providers and serverless patterns the hive uses, from the published snapshot.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "question": { "type": "string", "description": "Question about free LLM providers or free-tier infrastructure." }
+          },
+          "required": ["question"]
+        }
+      },
+      "instructions": "Ground answers in the free_providers site action snapshot. Distinguish verified providers (measured, with source and date) from unverified claims. Never print API keys or endpoint credentials: the snapshot contains names and limits only.",
+      "tools": [
+        {
+          "site_action": "free_providers"
+        }
+      ]
+    }
+  ],
+  "private_context": {
+    "policy": "deny-by-default",
+    "allowed_fields": []
+  }
+}

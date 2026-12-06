@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "site": {
+    "name": "Colmena Abierta",
+    "description": "Open agentic network of the JP Agentes IA hive: tour reservations, Medellin guide FAQ, hive health and free-LLM discovery. Built for the Open Agentic Web Challenge (Cognizant AI Lab).",
+    "brand": {
+      "display_name": "Colmena Abierta / JP Medellin",
+      "language": ["es", "en"]
+    }
+  },
+  "llm_router": {
+    "default": {
+      "protocol": "openai-compatible",
+      "base_url_env": "COLMENA_ROUTER_BASE_URL",
+      "model": "glm-5.3-flash",
+      "notes": "Default router is publisher-funded free inference. BYOK profiles are supported by the runtime; visitor keys never leave the caller browser."
+    }
+  },
+  "peer_policy": {
+    "allowed_origins": [],
+    "notes": "Empty allowlist: any peer load requires explicit user consent per MVP spec section 3.2 (consent before contact)."
+  },
+  "networks": [
+    {
+      "name": "colmena",
+      "front_man": "colmena_front",
+      "hocon": "colmena.network.json"
+    }
+  ]
+}
